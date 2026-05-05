@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: condescending-radhika-10b016eee3-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-fca317-coll-2ee60798805747a78e1d072e1070388f/ # e.g. /infallible-naveen-... condescending-radhika-10b016eee3/
+  scaleTargetRef:
+    name: condescending-radhika-10b016eee3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: condescending-radhika-10b016eee3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
